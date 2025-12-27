@@ -1,0 +1,6 @@
+body{font-family:Segoe UI,Arial,Helvetica,sans-serif;margin:24px}
+main{max-width:900px;margin:0 auto}
+label{display:block;margin:8px 0}
+textarea{width:100%;height:80px}
+pre{background:#f6f6f6;padding:12px}
+button{padding:8px 12px;margin-top:8px}

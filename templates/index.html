@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Resume Builder</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>AI Resume Builder + ATS Score</h1>
+      <form id="resumeForm">
+        <label>Name<input name="name"/></label>
+        <label>Email<input name="email"/></label>
+        <label>Summary<textarea name="summary"></textarea></label>
+        <label>Experience<textarea name="experience" placeholder="Company, Role, bullets..."></textarea></label>
+        <label>Education<textarea name="education"></textarea></label>
+        <label>Skills<textarea name="skills" placeholder="Python, SQL, leadership"></textarea></label>
+        <label>Job Description (for ATS scoring)<textarea name="job_description"></textarea></label>
+        <button type="submit">Generate Resume</button>
+      </form>
+
+      <section id="result" style="display:none">
+        <h2>Generated Resume</h2>
+        <pre id="resumeText"></pre>
+        <h3>ATS Score: <span id="score"></span></h3>
+        <a id="downloadLink" href="#">Download DOCX</a>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById('resumeForm')
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault()
+        const fd = new FormData(form)
+        const profile = {
+          name: fd.get('name'),
+          email: fd.get('email'),
+          summary: fd.get('summary'),
+          experience: fd.get('experience'),
+          education: fd.get('education'),
+          skills: fd.get('skills'),
+        }
+        const job_description = fd.get('job_description')
+
+        const res = await fetch('/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ profile, job_description })
+        })
+        const data = await res.json()
+        document.getElementById('resumeText').textContent = data.resume
+        document.getElementById('score').textContent = data.score.score || data.score
+        document.getElementById('downloadLink').href = data.download
+        document.getElementById('result').style.display = 'block'
+      })
+    </script>
+  </body>
+  </html>
